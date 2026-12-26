@@ -60,6 +60,11 @@ h1{font-size:clamp(2.7rem,6.1vw,5.6rem)}
 .artista{color:var(--oro-claro);font-weight:500}
 .creditos{color:var(--niebla);font-size:.95rem;margin-top:14px}
 
+.estudio{padding:var(--aire) var(--margen) 0}
+.fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,16px);margin-top:clamp(28px,4vw,48px)}
+.fotos img,.retrato{width:100%;border-radius:6px}
+.retrato{grid-column:1/-1}
+
 .proceso{padding:var(--aire) var(--margen)}
 .pasos{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(36px,5vw,64px);counter-reset:p}
 .pasos li{counter-increment:p;border-top:2px solid var(--oro);padding:26px 28px 0 0;position:relative}
@@ -119,6 +124,8 @@ footer a{display:inline-block;padding:6px 0}
 
 @media (max-width:820px){
   .inicio-texto,.principal,.enviar,.quien,.preguntas{grid-template-columns:1fr;align-items:start}
+  .fotos{grid-template-columns:1fr 1fr}
+  .fotos img:first-child{grid-column:1/-1}
   .lista,.paquetes{grid-template-columns:1fr}
   .paquete+.paquete{border-left:0;border-top:1px solid var(--linea)}
   .reglas,.voz-final ul{grid-template-columns:1fr}
