@@ -11,8 +11,8 @@ a{color:inherit}
 img{display:block;max-width:100%;height:auto}
 ul,ol{list-style:none;padding:0}
 :focus-visible{outline:3px solid var(--oro-claro);outline-offset:4px;border-radius:4px}
-h1{font:400 clamp(2.6rem,5.4vw,5rem)/1.12 Anton,Impact,sans-serif;text-transform:uppercase;text-wrap:balance}
-h2{font-size:clamp(1.85rem,3.4vw,2.9rem);font-weight:600;line-height:1.16;letter-spacing:-.022em;text-wrap:balance;max-width:28ch}
+h1{font:400 clamp(2.55rem,5.3vw,4.9rem)/1.1 Marcellus,'Palatino Linotype',Palatino,serif;letter-spacing:-.012em;text-wrap:balance}
+h2{font:400 clamp(2.05rem,3.8vw,3.35rem)/1.15 Marcellus,'Palatino Linotype',Palatino,serif;letter-spacing:-.008em;text-wrap:balance;max-width:28ch}
 h3{font-size:1.2rem;font-weight:600;line-height:1.3}
 .bajada{color:var(--niebla);max-width:58ch;margin-top:16px}
 .saltar{position:absolute;left:-999px}
@@ -48,7 +48,7 @@ h3{font-size:1.2rem;font-weight:600;line-height:1.3}
 .video button:hover{filter:brightness(1.1)}
 .video button svg{width:20px;height:20px;fill:currentColor}
 .ahora{display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:4px 32px;margin-top:22px}
-.ahora h3{font-size:1.5rem}
+.ahora h3,.paquete h3{font:400 1.75rem/1.2 Marcellus,'Palatino Linotype',Palatino,serif}
 .artista{grid-column:1;color:var(--oro-claro);font-weight:500}
 .creditos{grid-column:2;grid-row:1/3;color:var(--niebla);font-size:.95rem}
 .creditos p+p{margin-top:8px}
@@ -94,10 +94,10 @@ h3{font-size:1.2rem;font-weight:600;line-height:1.3}
 .paquete{display:flex;flex-direction:column;padding:34px clamp(20px,2.4vw,36px) 36px}
 .paquete+.paquete{border-left:1px solid var(--linea)}
 .recomendado{background:var(--azul);box-shadow:inset 0 4px var(--oro)}
-.paquete h3{font-size:1.4rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
-.etiqueta{font-size:.8125rem;font-weight:600;color:var(--noche);background:var(--oro-claro);border-radius:4px;padding:3px 9px}
+.paquete h3{font-size:1.65rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.etiqueta{font:600 .8125rem/1.5 Montserrat,sans-serif;color:var(--noche);background:var(--oro-claro);border-radius:4px;padding:3px 9px}
 .para,.duracion{color:var(--niebla)}
-.precio{font:400 clamp(2.4rem,3.6vw,3.1rem)/1.1 Anton,Impact,sans-serif;margin-top:22px}
+.precio{font:400 clamp(2.5rem,3.7vw,3.2rem)/1.1 Marcellus,'Palatino Linotype',Palatino,serif;color:var(--oro-claro);margin-top:22px}
 .duracion{margin-top:6px}
 .paquete ul{margin:24px 0 32px;flex:1}
 .paquete li{padding:11px 0;border-top:1px solid var(--linea);line-height:1.45}
@@ -116,7 +116,7 @@ h3{font-size:1.2rem;font-weight:600;line-height:1.3}
 
 .quien{padding:var(--aire) var(--margen);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center}
 .quien img{width:100%;border-radius:5px}
-.frase{font-size:clamp(1.7rem,3.3vw,2.8rem);font-weight:600;line-height:1.24;letter-spacing:-.02em;text-wrap:balance}
+.frase{font:400 clamp(1.95rem,3.7vw,3.2rem)/1.22 Marcellus,'Palatino Linotype',Palatino,serif;text-wrap:balance}
 .firma{color:var(--niebla);margin-top:24px;max-width:50ch;font-size:1.1rem}
 .nombre{margin-top:28px;color:var(--niebla);font-size:.95rem}
 .nombre strong{display:block;color:var(--oro-claro);font-size:1.1rem;font-weight:600}
