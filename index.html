@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -34,70 +34,90 @@
     <a href="#precios">Precios</a>
     <a href="#preguntas">Preguntas</a>
   </nav>
+  <a class="boton chico" data-wa href="https://wa.me/5493413415578">WhatsApp</a>
 </header>
 
 <main id="contenido">
   <section class="inicio">
+    <img class="fondo" src="img/inicio.jpg?v=2" width="1920" height="979" alt="Josías Bongiovanni trabajando frente a la consola del estudio" fetchpriority="high">
     <div class="inicio-texto">
       <h1>Tu canción nació en una nota de voz. Vamos a terminarla.</h1>
-      <div class="inicio-lado">
-        <p>Produzco música worship a distancia para artistas y ministerios hispanos en Estados Unidos. Tú me envías la idea grabada con el celular y recibes la canción lista para tu iglesia y Spotify.</p>
+      <p>Producción de música worship a distancia, para artistas y ministerios hispanos en Estados Unidos.</p>
+      <div class="acciones">
         <a class="boton" data-wa href="https://wa.me/5493413415578">Escríbeme por WhatsApp</a>
+        <a class="boton borde" href="#canciones">Escuchar canciones</a>
       </div>
     </div>
-    <figure class="sesion">
-      <div class="pistas" id="pistas" role="img" aria-label="Ilustración de una sesión de grabación: a tu nota de voz se le suman guitarra, piano, bajo, batería y coros."></div>
-    </figure>
   </section>
 
   <section class="canciones" id="canciones">
     <h2>Escucha antes de escribirme</h2>
-    <p class="bajada">Hay canciones con músicos reales y una, «Santo», hecha con instrumentos virtuales, para que compares cómo suena cada opción.</p>
-    <div class="lista">
-      <article class="cancion principal">
-        <div class="video" data-id="fE3K2ujMDJg" data-titulo="El Fuego del Altar, de Joana Rosales"><img src="img/fuego-del-altar.jpg" width="1120" height="630" alt=""></div>
-        <div class="ficha">
-          <h3>El Fuego del Altar</h3>
-          <p class="artista">Joana Rosales</p>
-          <p class="creditos">Producción musical y arreglos: JB Producciones. Mezcla y máster: Mariano Vullo.</p>
-          <p class="creditos"><strong>Músicos reales:</strong> Hugo López en guitarra, Angel Benítez en bajo, Mateo Rodriguez en pianos y Gustavo Puente en batería.</p>
-        </div>
-      </article>
-      <article class="cancion media">
-        <div class="video" data-id="eubC3_e1KB8" data-titulo="Salmo 139, de Cintia Ramallo"><img src="img/salmo-139.jpg" width="1120" height="630" alt="" loading="lazy"></div>
-        <div class="ficha"><h3>Salmo 139</h3><p class="artista">Cintia Ramallo</p><p class="creditos">Producción musical: JB Producciones. Mezcla y máster: Mariano Vullo.</p><p class="creditos"><strong>Con músicos reales.</strong></p></div>
-      </article>
-      <article class="cancion media">
-        <div class="video" data-id="HV3z4v-FLaI" data-titulo="Conocerte (versión acústica), de Joana Rosales y Josías Bongiovanni"><img src="img/conocerte.jpg" width="1120" height="630" alt="" loading="lazy"></div>
-        <div class="ficha"><h3>Conocerte (versión acústica)</h3><p class="artista">Joana Rosales y Josías Bongiovanni</p><p class="creditos">Producción general: JB Producciones. Mezcla y máster: Mariano Vullo.</p><p class="creditos"><strong>Músicos reales:</strong> Daniel Jaime en piano, Ángel Benítez en bajo, Renato Ferreghini en percusión, Pablo Ciavatti en saxofón y Josías Bongiovanni en guitarra acústica.</p></div>
-      </article>
-      <article class="cancion">
-        <div class="video" data-id="MfEiwyQm92U" data-titulo="Milagros, de Josi &amp; Day"><img src="img/milagros.jpg" width="1120" height="630" alt="" loading="lazy"></div>
-        <div class="ficha"><h3>Milagros</h3><p class="artista">Josi &amp; Day</p><p class="creditos">Producción musical: JB Producciones. Mezcla y máster: Mariano Vullo.</p><p class="creditos"><strong>Músicos reales:</strong> batería, bajo, guitarra y piano.</p></div>
-      </article>
-      <article class="cancion">
-        <div class="video" data-id="Akie7WXPLJM" data-titulo="Solo a Él, de Markos"><img src="img/solo-a-el.jpg" width="1120" height="630" alt="" loading="lazy"></div>
-        <div class="ficha"><h3>Solo a Él</h3><p class="artista">Markos</p><p class="creditos">Producción musical: JB Producciones. Mezcla y máster: Mariano Vullo.</p><p class="creditos"><strong>Músicos reales:</strong> en todos los instrumentos.</p></div>
-      </article>
-      <article class="cancion">
-        <div class="video" data-id="55DYKuM8TFs" data-titulo="Santo, de Joss Márquez"><img src="img/santo.jpg?v=2" width="1120" height="630" alt="" loading="lazy"></div>
-        <div class="ficha"><h3>Santo</h3><p class="artista">Joss Márquez</p><p class="creditos">Producción musical, mezcla y máster: JB Producciones.</p><p class="creditos"><strong>Instrumentos virtuales,</strong> como en el paquete Estándar.</p></div>
-      </article>
+    <p class="bajada">Cinco canciones con músicos reales y una, «Santo», con instrumentos virtuales, para que compares.</p>
+    <div class="reproductor">
+      <div class="escenario">
+        <div class="video" id="video"><img src="img/fuego-del-altar.jpg" width="1120" height="630" alt=""></div>
+        <div class="ahora" id="ahora" aria-live="polite"><h3>El Fuego del Altar</h3><p class="artista">Joana Rosales</p><div class="creditos"><p>Producción musical y arreglos: JB Producciones. Mezcla y máster: Mariano Vullo.</p><p><strong>Músicos reales:</strong> Hugo López en guitarra, Angel Benítez en bajo, Mateo Rodriguez en pianos y Gustavo Puente en batería.</p></div></div>
+      </div>
+      <ol class="temas">
+        <li>
+          <a class="tema" href="https://www.youtube.com/watch?v=fE3K2ujMDJg" data-id="fE3K2ujMDJg" data-img="img/fuego-del-altar.jpg" aria-current="true">
+            <img src="img/fuego-del-altar.jpg" width="1120" height="630" alt="" loading="lazy">
+            <span class="tema-texto"><strong>El Fuego del Altar</strong><span>Joana Rosales</span><small>Músicos reales</small></span>
+          </a>
+          <div class="tema-creditos" hidden><p>Producción musical y arreglos: JB Producciones. Mezcla y máster: Mariano Vullo.</p><p><strong>Músicos reales:</strong> Hugo López en guitarra, Angel Benítez en bajo, Mateo Rodriguez en pianos y Gustavo Puente en batería.</p></div>
+        </li>
+        <li>
+          <a class="tema" href="https://www.youtube.com/watch?v=eubC3_e1KB8" data-id="eubC3_e1KB8" data-img="img/salmo-139.jpg">
+            <img src="img/salmo-139.jpg" width="1120" height="630" alt="" loading="lazy">
+            <span class="tema-texto"><strong>Salmo 139</strong><span>Cintia Ramallo</span><small>Músicos reales</small></span>
+          </a>
+          <div class="tema-creditos" hidden><p>Producción musical: JB Producciones. Mezcla y máster: Mariano Vullo.</p><p><strong>Con músicos reales.</strong></p></div>
+        </li>
+        <li>
+          <a class="tema" href="https://www.youtube.com/watch?v=HV3z4v-FLaI" data-id="HV3z4v-FLaI" data-img="img/conocerte.jpg">
+            <img src="img/conocerte.jpg" width="1120" height="630" alt="" loading="lazy">
+            <span class="tema-texto"><strong>Conocerte (versión acústica)</strong><span>Joana Rosales y Josías Bongiovanni</span><small>Músicos reales</small></span>
+          </a>
+          <div class="tema-creditos" hidden><p>Producción general: JB Producciones. Mezcla y máster: Mariano Vullo.</p><p><strong>Músicos reales:</strong> Daniel Jaime en piano, Ángel Benítez en bajo, Renato Ferreghini en percusión, Pablo Ciavatti en saxofón y Josías Bongiovanni en guitarra acústica.</p></div>
+        </li>
+        <li>
+          <a class="tema" href="https://www.youtube.com/watch?v=MfEiwyQm92U" data-id="MfEiwyQm92U" data-img="img/milagros.jpg">
+            <img src="img/milagros.jpg" width="1120" height="630" alt="" loading="lazy">
+            <span class="tema-texto"><strong>Milagros</strong><span>Josi &amp; Day</span><small>Músicos reales</small></span>
+          </a>
+          <div class="tema-creditos" hidden><p>Producción musical: JB Producciones. Mezcla y máster: Mariano Vullo.</p><p><strong>Músicos reales:</strong> batería, bajo, guitarra y piano.</p></div>
+        </li>
+        <li>
+          <a class="tema" href="https://www.youtube.com/watch?v=Akie7WXPLJM" data-id="Akie7WXPLJM" data-img="img/solo-a-el.jpg">
+            <img src="img/solo-a-el.jpg" width="1120" height="630" alt="" loading="lazy">
+            <span class="tema-texto"><strong>Solo a Él</strong><span>Markos</span><small>Músicos reales</small></span>
+          </a>
+          <div class="tema-creditos" hidden><p>Producción musical: JB Producciones. Mezcla y máster: Mariano Vullo.</p><p><strong>Músicos reales:</strong> en todos los instrumentos.</p></div>
+        </li>
+        <li>
+          <a class="tema" href="https://www.youtube.com/watch?v=55DYKuM8TFs" data-id="55DYKuM8TFs" data-img="img/santo.jpg?v=2">
+            <img src="img/santo.jpg?v=2" width="1120" height="630" alt="" loading="lazy">
+            <span class="tema-texto"><strong>Santo</strong><span>Joss Márquez</span><small>Instrumentos virtuales</small></span>
+          </a>
+          <div class="tema-creditos" hidden><p>Producción musical, mezcla y máster: JB Producciones.</p><p><strong>Instrumentos virtuales,</strong> como en el paquete Estándar.</p></div>
+        </li>
+      </ol>
     </div>
   </section>
 
   <section class="estudio">
     <h2>Músicos reales, grabados en estudio</h2>
-    <p class="bajada">Fotos de mis sesiones de grabación.</p>
     <div class="fotos">
-      <img src="img/bateria.jpg" width="900" height="900" loading="lazy" alt="Batería con micrófonos en la sala de grabación">
-      <img src="img/guitarra.jpg" width="900" height="900" loading="lazy" alt="Grabación de guitarra acústica con auriculares y micrófono">
-      <img src="img/equipos.jpg" width="900" height="900" loading="lazy" alt="Consola, monitores y equipos de audio del estudio">
+      <img src="img/equipos.jpg" width="1200" height="900" loading="lazy" alt="Consola, monitores y equipos de audio del estudio">
+      <img src="img/bateria.jpg" width="800" height="800" loading="lazy" alt="Batería con micrófonos en la sala de grabación">
+      <img src="img/microfono.jpg" width="800" height="800" loading="lazy" alt="Micrófono sobre un platillo de batería">
     </div>
   </section>
 
   <section class="proceso" id="proceso">
     <h2>Así trabajamos sin vernos en persona</h2>
+    <p class="bajada">Tú pones la idea. Yo le sumo cada instrumento hasta terminar la canción.</p>
+    <div class="pistas" id="pistas" role="img" aria-label="Ilustración: a tu nota de voz se le suman guitarra, piano, bajo, batería y coros."></div>
     <ol class="pasos">
       <li><h3>Me envías tu idea</h3><p>Voz y guitarra o piano, grabados con tu celular.</p></li>
       <li><h3>Hablamos por videollamada</h3><p>Escuchamos tus referencias y definimos el estilo de la canción.</p></li>
@@ -191,9 +211,12 @@
   </section>
 
   <section class="quien">
-    <img class="retrato" src="img/consola.jpg" width="1800" height="918" loading="lazy" alt="Josías Bongiovanni frente a la consola del estudio">
-    <p class="frase">Si Dios te dio una canción, no es para que se quede en tu celular.</p>
-    <p class="firma">Soy Josías Bongiovanni, productor musical. Desde Argentina he producido más de 80 canciones cristianas, y cuido cada una como lo que es: un mensaje para otros.</p>
+    <img src="img/guitarra.jpg" width="900" height="1125" loading="lazy" alt="Josías Bongiovanni grabando guitarra acústica en el estudio">
+    <div>
+      <p class="frase">Si Dios te dio una canción, no es para que se quede en tu celular.</p>
+      <p class="firma">Desde Argentina he producido más de 80 canciones cristianas, y cuido cada una como lo que es: un mensaje para otros.</p>
+      <p class="nombre"><strong>Josías Bongiovanni</strong>Productor musical, JB Producciones</p>
+    </div>
   </section>
 
   <section class="preguntas" id="preguntas">
@@ -222,6 +245,6 @@
     <li><a href="https://worshipsound.github.io" rel="noopener">Plugins Worship Sounds</a></li>
   </ul>
 </footer>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

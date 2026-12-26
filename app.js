@@ -34,23 +34,40 @@ PISTAS.forEach(([nombre, tipo, tramos], n) => {
     `<div class="pista${n ? '' : ' voz'}" style="--n:${n}"><span>${nombre}</span><svg viewBox="0 0 ${ANCHO} 100" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg></div>`);
 });
 
-// El video de YouTube se carga recién cuando la persona lo toca
-document.querySelectorAll('.video').forEach(v => {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.setAttribute('aria-label', `Reproducir ${v.dataset.titulo}`);
-  b.innerHTML = '<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9z"/></svg></span>';
-  b.onclick = () => {
-    document.querySelectorAll('.video iframe').forEach(f => { f.parentNode.querySelector('button').hidden = false; f.remove(); });
-    const f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1&rel=0&playsinline=1`;
-    f.title = v.dataset.titulo;
-    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    f.referrerPolicy = 'strict-origin-when-cross-origin';
-    f.allowFullscreen = true;
-    b.hidden = true;
-    v.append(f);
-    f.focus();
-  };
-  v.append(b);
-});
+// El dibujo se anima una sola vez, cuando la persona llega a él
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  caja.classList.add('espera');
+  new IntersectionObserver((e, o) => {
+    if (e[0].isIntersecting) { caja.classList.replace('espera', 'graba'); o.disconnect(); }
+  }, { threshold: .3 }).observe(caja);
+}
+
+// Reproductor: el video de YouTube se carga recién cuando la persona lo pide
+const video = document.getElementById('video'), ahora = document.getElementById('ahora');
+const temas = [...document.querySelectorAll('.tema')];
+const play = document.createElement('button');
+play.type = 'button';
+play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg><span>Reproducir</span>';
+video.append(play);
+const titulo = t => t.querySelector('strong').textContent;
+function reproducir(t) {
+  temas.forEach(x => x.toggleAttribute('aria-current', x === t));
+  t.setAttribute('aria-current', 'true');
+  ahora.querySelector('h3').textContent = titulo(t);
+  ahora.querySelector('.artista').textContent = t.querySelector('.tema-texto > span').textContent;
+  ahora.querySelector('.creditos').innerHTML = t.nextElementSibling.innerHTML;
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${t.dataset.id}?autoplay=1&rel=0&playsinline=1`;
+  f.title = titulo(t);
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  f.allowFullscreen = true;
+  video.replaceChildren(f);
+  if (video.getBoundingClientRect().top < 80) video.scrollIntoView({ block: 'start' });
+}
+play.onclick = () => reproducir(temas[0]);
+temas.forEach(t => t.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  reproducir(t);
+}));
