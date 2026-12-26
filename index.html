@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -31,6 +31,7 @@
   <nav aria-label="Principal">
     <a href="#canciones">Canciones</a>
     <a href="#proceso">Cómo funciona</a>
+    <a href="#precios">Precios</a>
     <a href="#preguntas">Preguntas</a>
   </nav>
 </header>
@@ -76,7 +77,7 @@
     <ol class="pasos">
       <li><h3>Me envías tu idea</h3><p>Voz y guitarra o piano, grabados con tu celular.</p></li>
       <li><h3>Hablamos por videollamada</h3><p>Escuchamos tus referencias y definimos el estilo de la canción.</p></li>
-      <li><h3>Produzco y tú revisas</h3><p>Te muestro los avances y ajustamos lo que haga falta. Tienes 2 revisiones incluidas.</p></li>
+      <li><h3>Produzco y tú revisas</h3><p>Te muestro los avances y ajustamos lo que haga falta. Tienes 2 o 3 revisiones, según el paquete.</p></li>
       <li><h3>Recibes tu canción</h3><p>El máster final, listo para subir a las plataformas.</p></li>
     </ol>
   </section>
@@ -94,6 +95,69 @@
     </ul>
   </section>
 
+  <section class="precios" id="precios">
+    <h2>Elige cómo quieres que suene</h2>
+    <p class="bajada">La diferencia principal es quién toca: instrumentos virtuales, una combinación, o músicos reales. Los tres incluyen mezcla y máster.</p>
+    <div class="paquetes">
+      <article class="paquete">
+        <h3>Estándar</h3>
+        <p class="para">Para tu primera canción</p>
+        <p class="precio">USD 300</p>
+        <p class="duracion">Canción de hasta 4 minutos</p>
+        <ul>
+          <li><strong>Instrumentos virtuales</strong></li>
+          <li>Arreglo con base completa</li>
+          <li>Edición y afinación de la voz principal</li>
+          <li>Mezcla y máster</li>
+          <li><strong>2 revisiones</strong></li>
+          <li>Pista instrumental</li>
+          <li>Stems por grupos opcionales: + USD 50</li>
+        </ul>
+        <a class="boton" data-wa data-paquete="Estándar" href="https://wa.me/5493413415578">Quiero el Estándar</a>
+      </article>
+      <article class="paquete recomendado">
+        <h3>Profesional<span class="etiqueta">Recomendado</span></h3>
+        <p class="para">Para lanzar en Spotify</p>
+        <p class="precio">USD 450</p>
+        <p class="duracion">Canción de hasta 4 minutos</p>
+        <ul>
+          <li><strong>Instrumentos virtuales y 1 o 2 reales</strong> (guitarra o bajo)</li>
+          <li>Arreglo a medida</li>
+          <li>Edición y afinación de la voz principal</li>
+          <li>Coros a 2 voces</li>
+          <li>Mezcla y máster</li>
+          <li><strong>2 revisiones</strong></li>
+          <li>Pista instrumental</li>
+          <li><strong>Stems por grupos</strong></li>
+        </ul>
+        <a class="boton" data-wa data-paquete="Profesional" href="https://wa.me/5493413415578">Quiero el Profesional</a>
+      </article>
+      <article class="paquete">
+        <h3>Premium</h3>
+        <p class="para">Para un lanzamiento importante</p>
+        <p class="precio">USD 750</p>
+        <p class="duracion">Canción de hasta 6 minutos</p>
+        <ul>
+          <li><strong>Músicos reales:</strong> batería, bajo y guitarras, con teclados según la canción</li>
+          <li>Arreglo a medida, con intro y dinámica propias</li>
+          <li>Edición y afinación detallada de la voz principal</li>
+          <li>Coros a 3 o más voces</li>
+          <li>Mezcla y máster</li>
+          <li><strong>3 revisiones</strong></li>
+          <li>Pista instrumental</li>
+          <li><strong>Stems por grupos</strong>, más pista con click y guía para tocar en vivo</li>
+        </ul>
+        <a class="boton" data-wa data-paquete="Premium" href="https://wa.me/5493413415578">Quiero el Premium</a>
+      </article>
+    </div>
+    <dl class="reglas">
+      <div><dt>Minuto extra</dt><dd>USD 50 por cada minuto o fracción, en cualquier paquete.</dd></div>
+      <div><dt>Forma de pago</dt><dd>50% para empezar y 50% al terminar.</dd></div>
+      <div><dt>Tu voz</dt><dd>La voz final la grabas tú. Antes de empezar me envías una prueba y te digo cómo lograr una buena toma.</dd></div>
+      <div><dt>Qué es una revisión</dt><dd>Una lista de cambios enviada toda junta. Cambiar el estilo o la estructura ya aprobados se cotiza aparte.</dd></div>
+    </dl>
+  </section>
+
   <section class="quien">
     <p class="frase">Si Dios te dio una canción, no es para que se quede en tu celular.</p>
     <p class="firma">Soy Josías Bongiovanni, productor musical. Desde Argentina he producido más de 80 canciones cristianas, y cuido cada una como lo que es: un mensaje para otros.</p>
@@ -102,10 +166,11 @@
   <section class="preguntas" id="preguntas">
     <h2>Preguntas frecuentes</h2>
     <div>
-      <details><summary>¿Cuánto cuesta producir una canción?</summary><p>Depende de los arreglos y los instrumentos que necesite. Envíame tu idea por WhatsApp y te paso un presupuesto para tu canción.</p></details>
+      <details><summary>¿Cuánto cuesta producir una canción?</summary><p>Desde USD 300. El precio depende del paquete y de la duración: puedes comparar los tres en <a href="#precios">Precios</a>. Si no sabes cuál te conviene, envíame tu idea y te recomiendo uno.</p></details>
       <details><summary>¿Cuánto tarda?</summary><p>Depende de cada canción. Antes de empezar te doy una fecha estimada, para que puedas planear tu lanzamiento.</p></details>
       <details><summary>Mi grabación se escucha mal, ¿sirve igual?</summary><p>Sí. Esa primera grabación es solo una guía para entender la melodía, la letra y los acordes.</p></details>
-      <details><summary>¿Y si quiero cambiar algo?</summary><p>Tienes 2 revisiones incluidas. Escuchas los avances y me dices qué ajustar antes del máster final.</p></details>
+      <details><summary>¿Qué son los stems por grupos?</summary><p>Son archivos de audio separados: batería, bajo, guitarras, teclados, coros y voz principal. Te sirven para tocar en vivo con pistas o para hacer otra mezcla más adelante.</p></details>
+      <details><summary>¿Y si quiero cambiar algo?</summary><p>Tienes 2 revisiones en los paquetes Estándar y Profesional, y 3 en el Premium. Escuchas los avances y me dices qué ajustar antes del máster final.</p></details>
     </div>
   </section>
 
@@ -124,6 +189,6 @@
     <li><a href="https://worshipsound.github.io" rel="noopener">Plugins Worship Sounds</a></li>
   </ul>
 </footer>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

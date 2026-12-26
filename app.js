@@ -2,7 +2,7 @@
 const WHATSAPP = '5493413415578';
 const MENSAJE = 'CANCIÓN. Hola Josías, tengo una canción y quiero producirla.';
 document.querySelectorAll('[data-wa]').forEach(a => {
-  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAJE)}`;
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.paquete ? `${MENSAJE} Me interesa el paquete ${a.dataset.paquete}.` : MENSAJE)}`;
   a.rel = 'noopener';
 });
 
