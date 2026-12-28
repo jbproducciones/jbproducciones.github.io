@@ -151,6 +151,7 @@ footer{padding:36px var(--margen);display:flex;justify-content:space-between;ali
 footer img{width:auto;height:60px}
 footer ul{display:flex;flex-wrap:wrap;gap:4px 28px}
 footer a{display:inline-block;padding:6px 0}
+footer .aviso{flex-basis:100%;color:var(--niebla);font-size:.85rem}
 
 @media (max-width:900px){
   .barra nav a:not([href="#precios"]){display:none}

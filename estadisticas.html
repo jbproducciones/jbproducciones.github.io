@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Visitas | JB Producciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20">
+<style>
+.caja{max-width:1040px;margin:0 auto;padding:36px 20px 80px}
+[hidden]{display:none!important}
+.tope{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin:28px 0}
+.logo{height:60px;width:auto}
+.dias{display:flex;flex-wrap:wrap;gap:8px}
+.dias button{background:none;border:1px solid var(--linea);color:var(--niebla);border-radius:4px;padding:10px 16px;font:inherit;font-size:.95rem;cursor:pointer}
+.dias button[aria-pressed=true]{border-color:var(--oro);color:var(--oro-claro)}
+.numeros,.listas{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-bottom:16px}
+.listas{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.cuadro{background:var(--azul);border:1px solid var(--linea);border-radius:5px;padding:22px}
+.cuadro b{display:block;font:400 3.2rem/1.1 Marcellus,serif;color:var(--oro-claro)}
+.cuadro small{color:var(--niebla);display:block}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+td{padding:9px 0;border-top:1px solid var(--linea);color:var(--niebla);overflow-wrap:anywhere}
+td+td{text-align:right;color:var(--blanco);padding-left:16px}
+.entrar{max-width:440px;margin:8vh auto;padding:0 20px}
+.entrar input{width:100%;padding:14px;margin:20px 0;border:1px solid var(--linea);border-radius:4px;background:var(--azul);color:var(--blanco);font:inherit}
+.entrar button{border:0;font:inherit;font-weight:600;cursor:pointer}
+.error{color:#ff9d9d;margin-top:14px;min-height:1.6em}
+.nota{color:var(--niebla);font-size:.9rem;margin-top:24px}
+</style>
+</head>
+<body>
+<form class="entrar" id="entrar" hidden>
+  <img class="logo" src="img/logo-blanco.png" alt="JB Producciones">
+  <h1 style="font-size:2.4rem;margin-top:28px">Visitas</h1>
+  <label for="clave">Pegá tu clave, la misma de las estadísticas de Worship Sounds.</label>
+  <input id="clave" type="password" placeholder="WS-XXXX-XXXX-XXXX-XXXX" autocomplete="off" required>
+  <button class="boton">Entrar</button>
+  <p class="error" id="error" role="alert"></p>
+</form>
+<main class="caja" id="panel" hidden>
+  <img class="logo" src="img/logo-blanco.png" alt="JB Producciones">
+  <div class="tope">
+    <h1 style="font-size:2.4rem">Visitas de la página</h1>
+    <div class="dias" id="dias"><button data-d="1">Hoy</button><button data-d="7">7 días</button><button data-d="30">30 días</button><button data-d="0">Todo</button></div>
+  </div>
+  <div class="numeros" id="numeros"></div>
+  <div class="listas" id="listas"></div>
+  <p class="nota">Cada persona se cuenta una sola vez por navegador. Tus visitas desde este dispositivo no se cuentan. <a href="#" id="salir">Salir</a></p>
+</main>
+<script>
+const API = 'https://wydayvywmqulnofvjcmr.supabase.co/functions/v1/jb-stats';
+const $ = id => document.getElementById(id), num = n => Number(n).toLocaleString('es-AR');
+const seguro = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const BOTONES = { general: 'Botón general', estandar: 'Paquete Estándar', profesional: 'Paquete Profesional', premium: 'Paquete Premium' };
+let dias = 30, titulos = {};
+const pedirTitulos = fetch('index.html').then(r => r.text()).then(h => new DOMParser().parseFromString(h, 'text/html').querySelectorAll('.tema')
+  .forEach(t => titulos[t.dataset.id] = t.querySelector('strong').textContent)).catch(() => {});
+const login = msj => { $('entrar').hidden = false; $('panel').hidden = true; $('error').textContent = msj || ''; };
+async function cargar() {
+  const key = localStorage.getItem('jb_admin');
+  if (!key) return login();
+  const pedido = dias;
+  const [r] = await Promise.all([fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key, days: dias }) })
+    .then(async x => ({ ...await x.json(), estado: x.status })).catch(() => ({ message: 'No se pudo conectar. Probá de nuevo.' })), pedirTitulos]);
+  if (pedido !== dias) return;
+  if (!r.ok) { if (r.estado === 403) localStorage.removeItem('jb_admin'); return login(r.message); }
+  localStorage.setItem('jb_no', '1');
+  $('entrar').hidden = true; $('panel').hidden = false;
+  document.querySelectorAll('#dias button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d == dias));
+  const parte = n => r.personas ? `${Math.round(100 * n / r.personas)}% de los que entraron` : 'Todavía nadie';
+  $('numeros').innerHTML = [['Personas que entraron', r.personas, `La página se abrió ${num(r.entradas)} ${r.entradas === 1 ? 'vez' : 'veces'}`],
+    ['Escucharon una canción', r.escucharon, parte(r.escucharon)], ['Tocaron WhatsApp', r.whatsapp, parte(r.whatsapp)]]
+    .map(([t, n, h]) => `<div class="cuadro"><b>${num(n)}</b>${t}<small>${h}</small></div>`).join('');
+  const tabla = (t, f) => `<div class="cuadro"><h3>${t}</h3><table>${f.map(([a, n]) => `<tr><td>${seguro(a)}</td><td>${num(n)}</td></tr>`).join('') || '<tr><td>Todavía nada</td></tr>'}</table></div>`;
+  const cambia = (l, f) => l.map(([a, n]) => [f(a), n]);
+  $('listas').innerHTML = tabla('Personas por día', cambia(r.por_dia, d => d.split('-').reverse().join('/')))
+    + tabla('De dónde vienen', cambia(r.de_donde_vienen, s => s === 'directo' ? 'Directo o sin dato' : s))
+    + tabla('Canciones que escucharon', cambia(r.canciones, c => titulos[c] || c))
+    + tabla('Qué botón de WhatsApp tocaron', cambia(r.botones, b => BOTONES[b] || b));
+}
+$('entrar').onsubmit = e => { e.preventDefault(); localStorage.setItem('jb_admin', $('clave').value.trim()); cargar(); };
+$('salir').onclick = e => { e.preventDefault(); localStorage.removeItem('jb_admin'); $('clave').value = ''; login(); };
+$('dias').onclick = e => { const b = e.target.closest('button'); if (b) { dias = +b.dataset.d; cargar(); } };
+cargar();
+</script>
+</body>
+</html>
