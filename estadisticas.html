@@ -25,6 +25,8 @@
 table{width:100%;border-collapse:collapse;margin-top:10px}
 td{padding:9px 0;border-top:1px solid var(--linea);color:var(--niebla);overflow-wrap:anywhere}
 td+td{text-align:right;color:var(--blanco);padding-left:16px}
+.pie{margin-top:12px}
+td small{display:inline-block;min-width:3.4em;margin-left:8px}
 .entrar{max-width:440px;margin:8vh auto;padding:0 20px}
 .entrar input{width:100%;padding:14px;margin:20px 0;border:1px solid var(--linea);border-radius:4px;background:var(--azul);color:var(--blanco);font:inherit}
 .entrar button{border:0;font:inherit;font-weight:600;cursor:pointer}
@@ -77,7 +79,13 @@ async function cargar() {
     .map(([t, n, h]) => `<div class="cuadro"><b>${num(n)}</b>${t}<small>${h}</small></div>`).join('');
   const tabla = (t, f) => `<div class="cuadro"><h3>${t}</h3><table>${f.map(([a, n]) => `<tr><td>${seguro(a)}</td><td>${num(n)}</td></tr>`).join('') || '<tr><td>Todavía nada</td></tr>'}</table></div>`;
   const cambia = (l, f) => l.map(([a, n]) => [f(a), n]);
-  $('listas').innerHTML = tabla('Personas por día', cambia(r.por_dia, d => d.split('-').reverse().join('/')))
+  const TIEMPO = { 10: 'Más de 10 segundos', 30: 'Más de 30 segundos', 60: 'Más de 1 minuto', 180: 'Más de 3 minutos' };
+  const PARTES = { canciones: 'Las canciones', proceso: 'Cómo trabajamos', precios: 'Los precios', preguntas: 'Las preguntas', cierre: 'El final' };
+  const medida = (t, l, n) => `<div class="cuadro"><h3>${t}</h3><table>${r.medidos ? l.map(([a, x]) => `<tr><td>${a}</td><td>${num(x)}<small>${Math.round(100 * x / r.medidos)}%</small></td></tr>`).join('') : '<tr><td>Todavía nada</td></tr>'}</table><small class="pie">${n}</small></div>`;
+  const sobre = `Sobre ${num(r.medidos)} ${r.medidos === 1 ? 'persona medida' : 'personas medidas'}. Se mide desde el 28/12/2026 a la noche.`;
+  $('listas').innerHTML = medida('Cuánto se quedan', [['Se fueron antes de 10 segundos', r.medidos - r.tiempo[0][1]], ...cambia(r.tiempo, s => TIEMPO[s])], sobre)
+    + medida('Hasta dónde bajan', cambia(r.partes, p => PARTES[p]), sobre)
+    + tabla('Personas por día', cambia(r.por_dia, d => d.split('-').reverse().join('/')))
     + tabla('De dónde vienen', cambia(r.de_donde_vienen, s => s === 'directo' ? 'Directo o sin dato' : s))
     + tabla('Canciones que escucharon', cambia(r.canciones, c => titulos[c] || c))
     + tabla('Qué botón de WhatsApp tocaron', cambia(r.botones, b => BOTONES[b] || b));
