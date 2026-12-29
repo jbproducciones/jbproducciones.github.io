@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 <style>
 .caja{max-width:1040px;margin:0 auto;padding:36px 20px 80px}
 [hidden]{display:none!important}
@@ -57,7 +57,7 @@ td small{display:inline-block;min-width:3.4em;margin-left:8px}
 const API = 'https://wydayvywmqulnofvjcmr.supabase.co/functions/v1/jb-stats';
 const $ = id => document.getElementById(id), num = n => Number(n).toLocaleString('es-AR');
 const seguro = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
-const BOTONES = { general: 'Botón general', estandar: 'Paquete Estándar', profesional: 'Paquete Profesional', premium: 'Paquete Premium' };
+const BOTONES = { general: 'Arriba o al pie', inicio: 'Inicio', canciones: 'Después de las canciones', idea: 'Enviar mi idea', voz: 'Prueba de voz', pago: 'Cómo pagar', cierre: 'El final', estandar: 'Paquete Estándar', profesional: 'Paquete Profesional', premium: 'Paquete Premium' };
 let dias = 30, titulos = {};
 const pedirTitulos = fetch('index.html').then(r => r.text()).then(h => new DOMParser().parseFromString(h, 'text/html').querySelectorAll('.tema')
   .forEach(t => titulos[t.dataset.id] = t.querySelector('strong').textContent)).catch(() => {});
@@ -80,9 +80,9 @@ async function cargar() {
   const tabla = (t, f) => `<div class="cuadro"><h3>${t}</h3><table>${f.map(([a, n]) => `<tr><td>${seguro(a)}</td><td>${num(n)}</td></tr>`).join('') || '<tr><td>Todavía nada</td></tr>'}</table></div>`;
   const cambia = (l, f) => l.map(([a, n]) => [f(a), n]);
   const TIEMPO = { 10: 'Más de 10 segundos', 30: 'Más de 30 segundos', 60: 'Más de 1 minuto', 180: 'Más de 3 minutos' };
-  const PARTES = { canciones: 'Las canciones', proceso: 'Cómo trabajamos', precios: 'Los precios', preguntas: 'Las preguntas', cierre: 'El final' };
+  const PARTES = { canciones: 'Las canciones', quien: 'Quién eres', testimonios: 'Los testimonios', 'vio-testimonio': 'Dieron play a un testimonio', proceso: 'Cómo trabajamos', voz: 'La voz', precios: 'Los precios', pago: 'El pago', preguntas: 'Las preguntas', cierre: 'El final' };
   const medida = (t, l, n) => `<div class="cuadro"><h3>${t}</h3><table>${r.medidos ? l.map(([a, x]) => `<tr><td>${a}</td><td>${num(x)}<small>${Math.round(100 * x / r.medidos)}%</small></td></tr>`).join('') : '<tr><td>Todavía nada</td></tr>'}</table><small class="pie">${n}</small></div>`;
-  const sobre = `Sobre ${num(r.medidos)} ${r.medidos === 1 ? 'persona medida' : 'personas medidas'}. Se mide desde el 28/12/2026 a la noche.`;
+  const sobre = `Sobre ${num(r.medidos)} ${r.medidos === 1 ? 'persona medida' : 'personas medidas'}. Se mide desde la página nueva, 29/12/2026 a la noche.`;
   $('listas').innerHTML = medida('Cuánto se quedan', [['Se fueron antes de 10 segundos', r.medidos - r.tiempo[0][1]], ...cambia(r.tiempo, s => TIEMPO[s])], sobre)
     + medida('Hasta dónde bajan', cambia(r.partes, p => PARTES[p]), sobre)
     + tabla('Personas por día', cambia(r.por_dia, d => d.split('-').reverse().join('/')))

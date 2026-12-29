@@ -1,8 +1,19 @@
 // WhatsApp: número y mensaje que se abre ya escrito
 const WHATSAPP = '5493413415578';
-const MENSAJE = 'CANCIÓN. Hola Josías, tengo una canción y quiero producirla.';
+const TENGO = 'La tengo en (nota de voz / solo la letra / ya grabada): ';
+const paquete = (nombre, precio) => `Hola Josías, me interesa el paquete ${nombre} (USD ${precio}).\nMi canción trata de: \n${TENGO}\nDura más o menos: `;
+const MENSAJES = {
+  general: `Hola Josías, quiero producir una canción de adoración.\nTrata de: \n${TENGO}\nMe gustaría lanzarla en: `,
+  canciones: 'Hola Josías, escuché las canciones de tu página y quiero que la mía suene así.\nLa que más me gustó: \nMi canción trata de: ',
+  idea: 'Hola Josías, quiero enviarte la idea de mi canción.\nTrata de: \nAhora te mando la nota de voz.',
+  voz: 'Hola Josías, quiero enviarte una prueba de mi voz para saber cómo grabar mi canción.\nPienso grabar con (celular / home studio / estudio): ',
+  estandar: paquete('Estándar', 300),
+  profesional: paquete('Profesional', 450),
+  premium: paquete('Premium', 750),
+  pago: 'Hola Josías, quiero saber cómo hago el pago desde Estados Unidos.\nMi canción trata de: \nEl paquete que me interesa: '
+};
 document.querySelectorAll('[data-wa]').forEach(a => {
-  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.paquete ? `${MENSAJE} Me interesa el paquete ${a.dataset.paquete}.` : MENSAJE)}`;
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAJES[a.dataset.wa] || MENSAJES.general)}`;
   a.rel = 'noopener';
 });
 
@@ -45,27 +56,50 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 // Reproductor: el video de YouTube se carga recién cuando la persona lo pide
 const video = document.getElementById('video'), ahora = document.getElementById('ahora');
 const temas = [...document.querySelectorAll('.tema')];
+const portada = video.querySelector('img');
 const play = document.createElement('button');
 play.type = 'button';
 play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg><span>Reproducir</span>';
 video.append(play);
 const titulo = t => t.querySelector('strong').textContent;
-function reproducir(t) {
-  temas.forEach(x => x.toggleAttribute('aria-current', x === t));
-  t.setAttribute('aria-current', 'true');
-  ahora.querySelector('h3').textContent = titulo(t);
-  ahora.querySelector('.artista').textContent = t.querySelector('.tema-texto > span').textContent;
-  ahora.querySelector('.creditos').innerHTML = t.nextElementSibling.innerHTML;
+function marco(id, nombre, desde = 0) {
   const f = document.createElement('iframe');
-  f.src = `https://www.youtube-nocookie.com/embed/${t.dataset.id}?autoplay=1&rel=0&playsinline=1`;
-  f.title = titulo(t);
+  f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1${desde ? `&start=${desde}` : ''}`;
+  f.title = nombre;
   f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   f.referrerPolicy = 'strict-origin-when-cross-origin';
   f.allowFullscreen = true;
+  return f;
+}
+// Testimonios: al dar play a uno se detiene todo lo demás
+const testimonios = [...document.querySelectorAll('.testimonios video')];
+const callar = menos => testimonios.forEach(v => v !== menos && v.pause());
+testimonios.forEach(v => v.addEventListener('play', () => {
+  callar(v);
+  if (ejemplo.querySelector('iframe')) ejemplo.replaceChildren(botonEjemplo);
+  if (video.querySelector('iframe')) video.replaceChildren(portada, play);
+}));
+// Ejemplo del inicio: suena ahí mismo, desde el coro
+const ejemplo = document.getElementById('ejemplo'), botonEjemplo = ejemplo.querySelector('button');
+botonEjemplo.onclick = () => {
+  callar();
+  if (video.querySelector('iframe')) video.replaceChildren(portada, play);
+  ejemplo.replaceChildren(marco(botonEjemplo.dataset.id, botonEjemplo.dataset.titulo, botonEjemplo.dataset.desde));
+};
+function reproducir(t) {
+  callar();
+  temas.forEach(x => x.toggleAttribute('aria-current', x === t));
+  t.setAttribute('aria-current', 'true');
+  portada.src = t.dataset.img;
+  ahora.querySelector('h3').textContent = titulo(t);
+  ahora.querySelector('.artista').textContent = t.querySelector('.tema-texto > span').textContent;
+  ahora.querySelector('.creditos').innerHTML = t.nextElementSibling.innerHTML;
+  ejemplo.replaceChildren(botonEjemplo); // que no suenen dos canciones a la vez
+  const f = marco(t.dataset.id, titulo(t));
   video.replaceChildren(f);
   if (video.getBoundingClientRect().top < 80) video.scrollIntoView({ block: 'start' });
 }
-play.onclick = () => reproducir(temas[0]);
+play.onclick = () => reproducir(temas.find(t => t.hasAttribute('aria-current')) || temas[0]);
 temas.forEach(t => t.addEventListener('click', e => {
   if (e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault();
